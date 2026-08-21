@@ -1,0 +1,215 @@
+/* Paleta de Cores Estilo Estúdio de Música (Foco em UX Humana) */
+:root {
+    --fundo-pagina: #f8fafc;
+    --fundo-card: #ffffff;
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --detalhe-dourado: #b45309; /* Cor metálica simulando ouro/latão */
+    --sombra-card: rgba(15, 23, 42, 0.08);
+    --fonte-principal: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+.tema-escuro {
+    --fundo-pagina: #0f172a;
+    --fundo-card: #1e293b;
+    --texto-principal: #f8fafc;
+    --texto-secundario: #94a3b8;
+    --detalhe-dourado: #f59e0b;
+    --sombra-card: rgba(0, 0, 0, 0.4);
+}
+
+/* Transições fluidas e profissionais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body {
+    max-width: 100vw;
+    font-family: var(--fonte-principal);
+    background-color: var(--fundo-pagina);
+    color: var(--texto-principal);
+}
+
+/* Cabeçalho Limpo */
+.header-principal {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: var(--fundo-card);
+    border-bottom: 1px solid var(--texto-secundario);
+}
+
+.logo-site {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-site span {
+    color: var(--detalhe-dourado);
+    font-weight: 300;
+    margin-left: 5px;
+}
+
+.subtitulo-site {
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+    margin-top: 5px;
+}
+
+/* Grid Flexbox responsivo dos artigos */
+.grid-principal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    justify-content: center;
+}
+
+/* Estrutura Tridimensional dos Cards */
+.card-instrumento {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fundo-card);
+    flex: 1 1 350px;
+    max-width: 380px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px var(--sombra-card);
+    overflow: hidden;
+    border: 1px solid rgba(71, 85, 105, 0.1);
+}
+
+/* Diferenciação sutil para os cards que são lições práticas */
+.card-aula {
+    border-left: 4px solid var(--detalhe-dourado);
+}
+
+.card-corpo {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tag-categoria {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.tag-categoria.aula {
+    color: var(--detalhe-dourado);
+}
+
+.card-corpo h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.autor-assinatura {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+.texto-artigo {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+/* Imagens técnicas perfeitamente integradas */
+.container-imagem {
+    width: 100%;
+    margin: 16px 0;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.img-demonstrativa {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Filtro e inversão automática do gráfico de chaves se o tema for escuro */
+.grafico-chaves {
+    height: auto;
+    object-fit: contain;
+    padding: 10px;
+}
+.tema-escuro .grafico-chaves {
+    filter: invert(1);
+}
+
+.link-referencia {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(71, 85, 105, 0.2);
+}
+
+.link-referencia a {
+    color: var(--detalhe-dourado);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-referencia a:hover {
+    text-decoration: underline;
+}
+
+/* Botão de curtir/joinha integrado */
+.btn-interagir {
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 6px 14px;
+    background-color: transparent;
+    border: 1px solid var(--texto-secundario);
+    color: var(--texto-principal);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-interagir:hover {
+    background-color: var(--texto-principal);
+    color: var(--fundo-card);
+}
+
+/* Botão Alternador de Tema Flutuante Moderno */
+.alternador-tema {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+    background-color: var(--texto-principal);
+    color: var(--fundo-pagina);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.alternador-tema:active {
+    transform: scale(0.95);
+}
